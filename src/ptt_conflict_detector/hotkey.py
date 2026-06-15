@@ -18,6 +18,14 @@ class HotkeyEvent:
     vk_code: int
 
 
+@dataclass(frozen=True)
+class HotkeyBinding:
+    hwnd: object
+    hotkey_id: int
+    modifiers: int
+    vk_code: int
+
+
 def decode_wm_hotkey(msg):
     _hwnd, message, wparam, lparam = msg
     if message != WM_HOTKEY:
@@ -41,7 +49,7 @@ class HotkeyRegistrar:
     def __init__(self, win32=None):
         self._win32 = win32
         self._loader = _default_win32
-        self._registered: list[tuple[object, int]] = []
+        self._bindings: list[HotkeyBinding] = []
 
     def _gui(self):
         if self._win32 is None:
@@ -50,18 +58,29 @@ class HotkeyRegistrar:
 
     def register(self, hwnd, hotkey_id, modifiers, vk_code):
         self._gui().RegisterHotKey(hwnd, hotkey_id, modifiers, vk_code)
-        self._registered.append((hwnd, hotkey_id))
+        self._bindings.append(
+            HotkeyBinding(
+                hwnd=hwnd,
+                hotkey_id=hotkey_id,
+                modifiers=modifiers,
+                vk_code=vk_code,
+            )
+        )
 
     def unregister(self, hwnd, hotkey_id):
         self._gui().UnregisterHotKey(hwnd, hotkey_id)
-        self._registered = [
-            entry for entry in self._registered if entry != (hwnd, hotkey_id)
+        self._bindings = [
+            b for b in self._bindings if (b.hwnd, b.hotkey_id) != (hwnd, hotkey_id)
         ]
 
     def unregister_all(self):
-        for hwnd, hotkey_id in list(self._registered):
-            self.unregister(hwnd, hotkey_id)
+        for binding in list(self._bindings):
+            self.unregister(binding.hwnd, binding.hotkey_id)
 
     @property
     def registered(self):
-        return tuple(self._registered)
+        return tuple((b.hwnd, b.hotkey_id) for b in self._bindings)
+
+    @property
+    def bindings(self):
+        return tuple(self._bindings)
