@@ -25,9 +25,21 @@ from ptt_conflict_detector.probe import (
     snapshot_combos,
 )
 from ptt_conflict_detector.resolver import HotkeyResolution, resolve_first_available
+from ptt_conflict_detector.scanner import (
+    KNOWN_APPS,
+    AppFinding,
+    ConfiguredHotkey,
+    KnownApp,
+    expand_path,
+    extract_obs_hotkeys,
+    extract_steam_hotkeys,
+    extract_teams_hotkeys,
+    scan_known_apps,
+)
 
 __all__ = [
     "ERROR_HOTKEY_ALREADY_REGISTERED",
+    "KNOWN_APPS",
     "MOD_ALT",
     "MOD_CONTROL",
     "MOD_NOREPEAT",
@@ -36,6 +48,8 @@ __all__ = [
     "MODIFIER_FLAGS",
     "VK_CODES",
     "WM_HOTKEY",
+    "AppFinding",
+    "ConfiguredHotkey",
     "HotkeyAvailability",
     "HotkeyBinding",
     "HotkeyCombo",
@@ -43,10 +57,16 @@ __all__ = [
     "HotkeyProbe",
     "HotkeyRegistrar",
     "HotkeyResolution",
+    "KnownApp",
     "MessagePump",
     "decode_wm_hotkey",
+    "expand_path",
+    "extract_obs_hotkeys",
+    "extract_steam_hotkeys",
+    "extract_teams_hotkeys",
     "format_combo",
     "parse_combo",
     "resolve_first_available",
+    "scan_known_apps",
     "snapshot_combos",
 ]
