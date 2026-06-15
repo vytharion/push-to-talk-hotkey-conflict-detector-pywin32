@@ -1,3 +1,11 @@
+from ptt_conflict_detector.cli import (
+    build_parser,
+    find_conflicts,
+    format_conflict_report,
+    format_scan_report,
+    main,
+    watch,
+)
 from ptt_conflict_detector.combo import (
     MODIFIER_FLAGS,
     VK_CODES,
@@ -59,14 +67,20 @@ __all__ = [
     "HotkeyResolution",
     "KnownApp",
     "MessagePump",
+    "build_parser",
     "decode_wm_hotkey",
     "expand_path",
     "extract_obs_hotkeys",
     "extract_steam_hotkeys",
     "extract_teams_hotkeys",
+    "find_conflicts",
     "format_combo",
+    "format_conflict_report",
+    "format_scan_report",
+    "main",
     "parse_combo",
     "resolve_first_available",
     "scan_known_apps",
     "snapshot_combos",
+    "watch",
 ]
