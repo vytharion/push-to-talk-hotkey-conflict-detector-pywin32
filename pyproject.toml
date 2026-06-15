@@ -11,9 +11,15 @@ dependencies = [
     "pywin32 ; sys_platform == 'win32'",
 ]
 
+[project.scripts]
+ptt-conflict-detector = "ptt_conflict_detector.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
+]
+build = [
+    "pyinstaller>=6",
 ]
 
 [tool.hatch.build.targets.wheel]

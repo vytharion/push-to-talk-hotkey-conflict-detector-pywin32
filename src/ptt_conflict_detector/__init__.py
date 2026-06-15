@@ -26,6 +26,12 @@ from ptt_conflict_detector.hotkey import (
     decode_wm_hotkey,
 )
 from ptt_conflict_detector.message_pump import MessagePump
+from ptt_conflict_detector.packaging import (
+    SPEC_FILENAME,
+    build,
+    build_command,
+    default_spec_path,
+)
 from ptt_conflict_detector.probe import (
     ERROR_HOTKEY_ALREADY_REGISTERED,
     HotkeyAvailability,
@@ -54,6 +60,7 @@ __all__ = [
     "MOD_SHIFT",
     "MOD_WIN",
     "MODIFIER_FLAGS",
+    "SPEC_FILENAME",
     "VK_CODES",
     "WM_HOTKEY",
     "AppFinding",
@@ -67,8 +74,11 @@ __all__ = [
     "HotkeyResolution",
     "KnownApp",
     "MessagePump",
+    "build",
+    "build_command",
     "build_parser",
     "decode_wm_hotkey",
+    "default_spec_path",
     "expand_path",
     "extract_obs_hotkeys",
     "extract_steam_hotkeys",

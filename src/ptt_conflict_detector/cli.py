@@ -111,6 +111,11 @@ def build_parser():
         help="Scan known offenders once and print their claimed hotkeys.",
     )
     _add_candidate_arg(scan_p)
+    scan_p.add_argument(
+        "--exit-on-conflict",
+        action="store_true",
+        help="Exit with code 1 if any candidate is already claimed by a scanned app.",
+    )
 
     watch_p = sub.add_parser(
         "watch",
@@ -139,6 +144,10 @@ def _parse_candidates(raw_values):
 
 def _default_scan_fn():
     return lambda: scan_known_apps(KNOWN_APPS)
+
+
+def _has_any_conflict(candidates, findings):
+    return any(find_conflicts(candidate, findings) for candidate in candidates)
 
 
 def _build_renderer(candidates):
@@ -170,7 +179,10 @@ def main(argv=None, scan_fn=None, sleep_fn=None, write_fn=None):
 
     render = _build_renderer(candidates)
     if args.command == "scan":
-        write(render(scanner()))
+        findings = scanner()
+        write(render(findings))
+        if getattr(args, "exit_on_conflict", False) and _has_any_conflict(candidates, findings):
+            return 1
         return 0
     if args.command == "watch":
         watch(
